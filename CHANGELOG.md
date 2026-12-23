@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.4a1](https://github.com/OpenVoiceOS/ovos-solver-plugin-aiml/tree/0.0.4a1) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-solver-plugin-aiml/compare/0.0.3a1...0.0.4a1)
+
+**Merged pull requests:**
+
+- fix: accept ovos-plugin-manager 3 [\#31](https://github.com/OpenVoiceOS/ovos-solver-plugin-aiml/pull/31) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.3a1](https://github.com/OpenVoiceOS/ovos-solver-plugin-aiml/tree/0.0.3a1) (2026-12-23)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-solver-plugin-aiml/compare/0.0.2a12...0.0.3a1)
@@ -107,30 +115,6 @@
 ## [V0.0.1](https://github.com/OpenVoiceOS/ovos-solver-plugin-aiml/tree/V0.0.1) (2025-06-08)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-solver-plugin-aiml/compare/0.0.1...V0.0.1)
-
-## [0.0.1](https://github.com/OpenVoiceOS/ovos-solver-plugin-aiml/tree/0.0.1) (2025-06-08)
-
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-solver-plugin-aiml/compare/0.0.1a1...0.0.1)
-
-**Merged pull requests:**
-
-- Release 0.0.1a1 [\#2](https://github.com/OpenVoiceOS/ovos-solver-plugin-aiml/pull/2) ([github-actions[bot]](https://github.com/apps/github-actions))
-
-## [0.0.1a1](https://github.com/OpenVoiceOS/ovos-solver-plugin-aiml/tree/0.0.1a1) (2025-06-08)
-
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-solver-plugin-aiml/compare/0.0.0...0.0.1a1)
-
-**Merged pull requests:**
-
-- fix: compatibility with ovos-plugin-manager 1.X.X [\#1](https://github.com/OpenVoiceOS/ovos-solver-plugin-aiml/pull/1) ([JarbasAl](https://github.com/JarbasAl))
-
-## [0.0.0](https://github.com/OpenVoiceOS/ovos-solver-plugin-aiml/tree/0.0.0) (2025-01-31)
-
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-solver-plugin-aiml/compare/V0.0.0...0.0.0)
-
-## [V0.0.0](https://github.com/OpenVoiceOS/ovos-solver-plugin-aiml/tree/V0.0.0) (2023-03-25)
-
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-solver-plugin-aiml/compare/c7c0a4be6a45b8e8257d153572770ea9d45d63d7...V0.0.0)
 
 
 
