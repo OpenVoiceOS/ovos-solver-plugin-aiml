@@ -1,5 +1,6 @@
 import os
 import time
+import uuid
 from datetime import date
 from os import listdir, remove as remove_file, makedirs
 from os.path import dirname, isfile, isdir, join
@@ -92,7 +93,7 @@ class AimlBot:
             for aiml_file in aimls:
                 if aiml_file.endswith(".aiml"):
                     self.kernel.learn(join(self.aiml_path, aiml_file))
-            self.kernel.saveBrain(self.brain_path)
+            self.save_brain()
 
         for predicate, default in self.IDENTITY_DEFAULTS.items():
             # str(): PatternMgr.setBotName does `.split()` on the value, so a
@@ -114,6 +115,16 @@ class AimlBot:
         self.brain_loaded = True
         return
 
+    def save_brain(self):
+        """Write the brain file in one step, so that nobody can read half of it."""
+        tmp = f"{self.brain_path}.{uuid.uuid4().hex}"
+        try:
+            self.kernel.saveBrain(tmp)
+            os.replace(tmp, self.brain_path)
+        finally:
+            if isfile(tmp):
+                remove_file(tmp)
+
     def reset_brain(self):
         LOG.debug('Deleting brain file')
         # delete the brain file and reset memory
@@ -125,7 +136,7 @@ class AimlBot:
         response = self.kernel.respond(utterance)
         # make a security copy once in a while
         if (self.line_count % self.save_loop_threshold) == 0:
-            self.kernel.saveBrain(self.brain_path)
+            self.save_brain()
         self.line_count += 1
         return response
 
@@ -146,7 +157,7 @@ class AimlBot:
 
     def shutdown(self):
         if self.brain_loaded:
-            self.kernel.saveBrain(self.brain_path)
+            self.save_brain()
             self.kernel.resetBrain()  # Manual remove
 
 
