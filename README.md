@@ -50,8 +50,14 @@ a handler of a persona.
     }
     ```
 
-3. Add `ovos-persona-pipeline-plugin-high` and `ovos-persona-pipeline-plugin-low`
-   to the `intents.pipeline` list of `mycroft.conf`.
+3. Add two entries to the `intents.pipeline` list of `mycroft.conf`. Put
+   `ovos-persona-pipeline-plugin-high` after `ovos-adapt-pipeline-plugin-high`.
+   Put `ovos-persona-pipeline-plugin-low` before
+   `ovos-fallback-pipeline-plugin-low`, because it takes each utterance that
+   reaches it. Your list replaces the default list, so it must hold all the other
+   entries too. The
+   [ovos-persona README](https://github.com/OpenVoiceOS/ovos-persona#quick-start)
+   shows a complete list.
 4. Restart OpenVoiceOS.
 
 The keys of the plugin go in the persona file, in a block with the name

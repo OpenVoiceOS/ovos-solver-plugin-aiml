@@ -20,15 +20,18 @@ file holds categories. A category has a pattern and a reply. The query
 
 Some categories have more than one reply, and the library picks one at random.
 
-When no category matches, the reply is empty. A persona then asks its next
-handler.
+When no category matches, the reply is empty. In a persona, put this plugin last
+in the `handlers` list. A spoken query that reaches this plugin stops there, also
+when the reply is empty. The persona then speaks an error message.
 
 ## Your own AIML files
 
-1. Put your `.aiml` files in `~/.local/share/aiml/en-us/`. The variable
+1. Stop the program that runs the engine. While it runs, it can write the old
+   brain file again.
+2. Put your `.aiml` files in `~/.local/share/aiml/en-us/`. The variable
    `XDG_DATA_HOME` replaces the `~/.local/share` part.
-2. Delete `~/.local/share/aiml/en-us/bot_brain.brn`.
-3. Restart the program that runs the engine.
+3. Delete `~/.local/share/aiml/en-us/bot_brain.brn`.
+4. Start the program.
 
 A file looks like this:
 
@@ -48,8 +51,8 @@ The engine reads only the `en-us` folder.
 
 The plugin writes the loaded patterns and replies to `bot_brain.brn` in
 `~/.local/share/aiml/en-us/`. When that file exists, the plugin loads it and does
-not read the AIML files. Delete it after you change an AIML file or upgrade the
-plugin.
+not read the AIML files. After you change an AIML file or upgrade the plugin, stop
+the program and delete this file.
 
 The engine also saves the file again while it answers. The key
 `save_loop_threshold` sets how often. A save replaces the file in one step, so a

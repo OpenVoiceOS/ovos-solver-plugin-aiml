@@ -10,7 +10,7 @@ package name is `ovos-solver-aiml-plugin`, which differs from the repository nam
 | `ovos_solver_aiml_plugin/__init__.py` | `AimlBot` (brain, brain file, identity) and `AIMLChatEngine` (translation) |
 | `ovos_solver_aiml_plugin/aiml_data/en-us/` | the bundled AIML files |
 | `ovos_solver_aiml_plugin/version.py` | the version, written by the release workflow |
-| `scripts/` | converters between brain files and `.intent` and `.dialog` files |
+| `scripts/` | converters between AIML or RiveScript files and `.intent` and `.dialog` files |
 | `test/` | unit tests, and `test/end2end/` for the persona pipeline |
 | `Dockerfile` | persona server image, installs the plugin from PyPI |
 | `docs/` | user pages, first page `docs/index.md` |

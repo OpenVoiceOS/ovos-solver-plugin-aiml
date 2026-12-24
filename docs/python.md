@@ -46,12 +46,13 @@ engine uses it in place of a translate plugin, and only when `enable_tx` is set.
 | `save_brain()` | Writes the brain file. |
 | `reset_brain()` | Deletes the brain file and clears the loaded brain and the chat state. |
 | `soft_reset_brain()` | Clears the loaded brain and the chat state. |
-| `shutdown()` | Saves the brain file and clears the loaded brain. |
+| `shutdown()` | Saves the brain file and clears the loaded brain. Do not call `ask` or `shutdown` again. |
 
-After a reset, the next `ask` loads the brain again. `reset_brain` raises
-`FileNotFoundError` when there is no brain file.
+After `reset_brain` or `soft_reset_brain`, the next `ask` loads the brain again.
+`reset_brain` raises `FileNotFoundError` when there is no brain file.
 
-The engine has no `shutdown` method. Call `engine.brain.shutdown()`.
+The engine has no `shutdown` method. Call `engine.brain.shutdown()` when the
+program stops.
 
 ---
 [← Prev](configuration.md) · [Home](index.md) · [Next →](docker.md)
