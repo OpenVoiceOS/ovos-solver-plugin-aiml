@@ -76,7 +76,8 @@ The engine works like this:
 
 - It reduces the language tag to its first part. `pt-PT` and `pt-BR` both become
   `pt`. An English tag needs no translation.
-- A persona gives the engine the language of the session.
+- A persona gives the engine the language of the utterance. When the utterance has
+  no language, it gives the language of the session.
 - It loads the translator at the first query that is not English. It tries one
   time.
 - When the translator does not load, or the translation of a query fails, the
