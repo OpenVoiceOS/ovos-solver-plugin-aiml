@@ -1,117 +1,131 @@
-# <img src='https://raw.githack.com/FortAwesome/Font-Awesome/master/svgs/solid/robot.svg' card_color='#40DBB0' width='50' height='50' style='vertical-align:bottom'/> AIML Chatbot
+# AIML Chatbot
 
-An [OVOS](https://github.com/OpenVoiceOS) question solver plugin that answers with an AIML chatbot. It uses the [Alice chatbot](https://www.chatbots.org/chatbot/a.l.i.c.e/) brain to hold open-ended conversation. It answers utterances that no other skill or solver handles, so most utterances get some response.
+<!-- agent-hint
+covers: install, persona and mycroft.conf setup, config keys, one Python example
+source: ovos_solver_aiml_plugin/__init__.py, pyproject.toml
+generated: no
+verify: python3 docs/check_examples.py
+see: docs/index.md
+-->
 
-## Examples
-
-* "Do you like ice cream"
-* "Do you like dogs"
-* "I have a jump rope"
+This [OpenVoiceOS](https://github.com/OpenVoiceOS) plugin is a chat engine that
+answers with an AIML chatbot. AIML is a language of patterns and replies. The
+bundled brain is in English and comes from the A.L.I.C.E. chatbot. The engine
+needs no model. It needs no network unless you turn on translation.
 
 ## Install
 
 ```bash
-pip install ovos-solver-aiml-plugin
+uv pip install --prerelease=allow ovos-persona ovos-solver-aiml-plugin
 ```
 
-## Usage
+The `--prerelease=allow` flag is necessary. Release 0.0.1 of the plugin has no
+chat engine.
 
-```python
-from ovos_solver_aiml_plugin import AIMLChatEngine
-from ovos_plugin_manager.templates.agents import AgentMessage, MessageRole
+Run the command in the environment that runs OpenVoiceOS.
+[ovos-persona](https://github.com/OpenVoiceOS/ovos-persona) loads the engine as
+a handler of a persona.
 
-engine = AIMLChatEngine({"lang": "en-us"})
-reply = engine.continue_chat([AgentMessage(role=MessageRole.USER, content="hello")])
-print(reply.content)
-# Hi there!
-```
+## Configuration
 
-## Language support
+1. Save this persona as `~/.config/ovos_persona/aimlbot.json`:
 
-The bundled AIML brain is English. Brain files live under
-`ovos_solver_aiml_plugin/aiml_data/<lang>/` (bundled) or
-`~/.local/share/aiml/<lang>/` (user-supplied).
+    ```json
+    {
+      "name": "AimlBot",
+      "handlers": ["ovos-solver-aiml-plugin"]
+    }
+    ```
 
-### Opt-in query translation (`enable_tx`)
+2. Add this section to `mycroft.conf`:
 
-Set `enable_tx: true` in the plugin config to answer non-English queries. The plugin translates the user utterance into the brain language (English), answers it, then translates the answer back.
+    ```json
+    {
+      "intents": {
+        "ovos-persona-pipeline-plugin": {
+          "handle_fallback": true,
+          "default_persona": "AimlBot"
+        }
+      }
+    }
+    ```
 
-This is off by default, so a plain install needs no translate plugin and English deployments pay no extra cost.
+3. Add two entries to the `intents.pipeline` list of `mycroft.conf`. Put
+   `ovos-persona-pipeline-plugin-high` after `ovos-adapt-pipeline-plugin-high`.
+   Put `ovos-persona-pipeline-plugin-low` before
+   `ovos-fallback-pipeline-plugin-low`, because it takes each utterance that
+   reaches it. Your list replaces the default list, so it must hold all the other
+   entries too. The
+   [ovos-persona README](https://github.com/OpenVoiceOS/ovos-persona#quick-start)
+   shows a complete list.
+4. Restart OpenVoiceOS.
+
+The keys of the plugin go in the persona file, in a block with the name
+`ovos-solver-aiml-plugin`:
 
 ```json
 {
+  "name": "AimlBot",
+  "handlers": ["ovos-solver-aiml-plugin"],
   "ovos-solver-aiml-plugin": {
-    "lang": "pt-pt",
-    "enable_tx": true,
-    "translate_plugin": "ovos-translate-plugin-server"
+    "bot_name": "Zorb"
   }
 }
 ```
 
-The plugin loads the translator lazily, on the first non-English turn. If the
-translator fails to load, or a translation fails, the plugin answers in the
-original text instead of raising an error.
+| Key | Default | Effect |
+| :--- | :--- | :--- |
+| `enable_tx` | `false` | Translates a query that is not English, and translates the answer back. |
+| `translate_plugin` | not set | The translate plugin. Without it, the engine uses `language.translation_module` of `mycroft.conf`. |
+| `lang` | not set | The language of the query, when the caller gives none. Only translation uses it. |
+| `save_loop_threshold` | `4` | The engine saves the brain file each time this number of queries passes. |
+| `bot_<predicate>` | see [Configuration](docs/configuration.md) | One part of the identity of the bot, such as `bot_name`. |
+| `bot_birth_year` | `1995` | The year that the age of the bot comes from. |
+| `bot_age` | this year minus `bot_birth_year` | The age of the bot. |
 
-**Translator plugin note:** translation agents tend to be instantiated
-repeatedly, so a local model-based translate plugin pays its full model-load
-cost each time. Use a remote translate service, such as
-[ovos-translate-plugin-server](https://github.com/OpenVoiceOS/ovos-translate-plugin-server).
+## Example
 
-## Converter scripts
+```python
+from ovos_plugin_manager.templates.agents import AgentMessage, MessageRole
+from ovos_solver_aiml_plugin import AIMLChatEngine
 
-The bundled `aiml_data/<lang>/*.aiml` files are the brain. The helper scripts
-in `scripts/` are an optional convenience for authoring or inspecting content
-in OVOS notation. They are not part of the runtime and not wired into CI:
-
-- `brain_to_locale.py`: exports the cleanly-mappable subset of an AIML or
-  RiveScript brain to paired `.intent` / `.dialog` files (`{query}` slot for
-  wildcards).
-- `locale_to_brain.py`: the reverse. It regenerates a brain from such files.
-
-The conversion is deliberately partial. Entries that rely on constructs with
-no direct OVOS equivalent (`<srai>`, `<condition>`, `<star>`, topic state, and
-so on) are skipped, and exports never emit residual `<…>` markup. See
-[docs/converters.md](docs/converters.md).
-
-## Related projects
-
-- [OpenVoiceOS/ovos-plugin-manager](https://github.com/OpenVoiceOS/ovos-plugin-manager): loads this plugin through the `opm.agents.chat` entry point.
-- [OpenVoiceOS/ovos-translate-plugin-server](https://github.com/OpenVoiceOS/ovos-translate-plugin-server): recommended remote translate plugin for `enable_tx`.
-
-## Docker
-
-This repo publishes `ghcr.io/openvoiceos/ovos-solver-plugin-aiml`, a
-standalone `ovos-persona-server` that serves one persona, `AimlBot`, backed
-by the `AIMLChatEngine` in this plugin. Matching runs entirely offline
-against the bundled `aiml_data`, so the image needs no key and no network
-access to answer.
-
-```bash
-docker run -p 8391:8337 ghcr.io/openvoiceos/ovos-solver-plugin-aiml:dev
+engine = AIMLChatEngine()
+reply = engine.continue_chat(
+    [AgentMessage(role=MessageRole.USER, content="Do you like dogs")])
+print(reply.content)
+# Yeah I like Dogs and Cats.
 ```
 
-```bash
-curl http://localhost:8391/v1/models
-curl http://localhost:8391/v1/chat/completions \
-    -H "Content-Type: application/json" \
-    -d '{"model": "AimlBot", "messages": [{"role": "user", "content": "hello"}]}'
-```
+The first run writes a brain file in `~/.local/share/aiml/en-us/`. The `aiml`
+library also prints its load messages.
 
-A compose snippet:
+## Limits
 
-```yaml
-services:
-  ovos-aiml-persona:
-    image: ghcr.io/openvoiceos/ovos-solver-plugin-aiml:dev
-    ports:
-      - "8391:8337"
-    restart: unless-stopped
-```
+- The brain is English. See [translation](docs/configuration.md#translation) for
+  other languages.
+- When no pattern matches, the answer is empty.
+- The engine keeps one chat state and ignores `session_id`.
 
-The image builds on every pull request touching `Dockerfile`,
-`.dockerignore`, `pyproject.toml`, or the docker workflow itself (build only,
-no push), and publishes on pushes to `master` (`latest`), `dev` (`dev`), and
-version tags. See the [`docker` workflow](.github/workflows/docker.yml).
+[The AIML brain](docs/brain.md) lists the other limits.
+
+## Documentation
+
+| Page | What you get there |
+| :--- | :--- |
+| [The AIML brain](docs/brain.md) | What the brain answers, your own AIML files, the brain file |
+| [Configuration](docs/configuration.md) | The identity of the bot and translation |
+| [Use from Python](docs/python.md) | The engine and the brain object |
+| [Docker image](docs/docker.md) | A persona server with this engine |
+| [Converter scripts](docs/converters.md) | AIML and RiveScript to `.intent` and `.dialog` files, and back |
+| [OVOS technical manual: Agent Plugins Reference](https://openvoiceos.github.io/beta-technical-manual/agent-plugins-reference/) | This plugin among the other agent plugins |
+
+## Credits
+
+Dr. Richard S. Wallace made AIML and the
+[A.L.I.C.E. chatbot](https://www.chatbots.org/chatbot/a.l.i.c.e/). Most of the
+bundled AIML files have a header of the ALICE A.I. Foundation. The header names
+the GNU General Public License. The
+[aiml](https://pypi.org/project/aiml/) library runs the files.
 
 ## License
 
