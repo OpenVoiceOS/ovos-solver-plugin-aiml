@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.4a2](https://github.com/OpenVoiceOS/ovos-solver-plugin-aiml/tree/0.0.4a2) (2026-12-25)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-solver-plugin-aiml/compare/0.0.4a1...0.0.4a2)
+
+**Merged pull requests:**
+
+- docs: rewrite the README and add a docs folder [\#35](https://github.com/OpenVoiceOS/ovos-solver-plugin-aiml/pull/35) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.4a1](https://github.com/OpenVoiceOS/ovos-solver-plugin-aiml/tree/0.0.4a1) (2026-12-23)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-solver-plugin-aiml/compare/0.0.3a1...0.0.4a1)
